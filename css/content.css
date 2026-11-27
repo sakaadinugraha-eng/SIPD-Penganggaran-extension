@@ -1,0 +1,937 @@
+#wrap-loading {
+    display: none;
+    width: 100%;
+    height: 100vh;
+    position: fixed;
+    z-index: 9999999;
+    background: #00000073;
+    top: 0;
+}
+.lds-hourglass {
+    position: fixed;
+    width: 64px;
+    height: 64px;
+    top: 50vh;
+    left: 50%;
+    z-index: 99999;
+    margin-left: -32px;
+}
+.lds-hourglass:after {
+    content: " ";
+    display: block;
+    border-radius: 50%;
+    width: 0;
+    height: 0;
+    margin: 6px;
+    box-sizing: border-box;
+    border: 26px solid #fff;
+    border-color: #fff transparent #fff transparent;
+    animation: lds-hourglass 1.2s infinite;
+}
+@keyframes    lds-hourglass {
+  0% {
+    transform: rotate(0);
+    animation-timing-function: cubic-bezier(0.55, 0.055, 0.675, 0.19);
+  }
+  50% {
+    transform: rotate(900deg);
+    animation-timing-function: cubic-bezier(0.215, 0.61, 0.355, 1);
+  }
+  100% {
+    transform: rotate(1800deg);
+  }
+}
+
+@media  print {
+    .hide-print {
+        display: none;
+    }
+}
+
+table { page-break-inside:auto }
+div   { page-break-inside:avoid; }
+tr    { page-break-inside:avoid; page-break-after:auto }
+thead { display:table-header-group }
+tfoot { display:table-footer-group }
+.cetak{
+    font-family:'Open Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+    padding:0;
+    margin:0;
+    font-size:13px;
+}
+.m-t-20{
+    margin-top:20px;
+}
+.bawah{
+    border-bottom:1px solid #000;        
+}
+.kiri{
+    border-left:1px solid #000;        
+}
+.kanan{        
+    border-right:1px solid #000;
+}
+.atas{        
+    border-top:1px solid #000;
+}
+.text_tengah{
+    text-align: center;
+}
+.text_kiri{
+    text-align: left;
+}
+.text_kanan{
+    text-align: right;
+}
+.text_blok{
+    font-weight: bold;
+}        
+.text_15{
+    font-size: 15px;
+}
+.text_20{
+    font-size: 20px;
+}
+.logoprinter{
+    position:absolute;
+    top:150px;
+    right:600px;
+}
+thead{
+    display:table-header-group;
+}
+.setbreakafter{
+    page-break-after: always;
+}
+.setbreakbefore{
+    page-break-before: always;
+}
+#persen-loading{
+    text-align: center;
+    position: fixed;
+    height: 64px;
+    top: 50vh;
+    left: 55%;
+    line-height: 1.5;
+    width: 90%;
+    z-index: 99999;
+    margin-top: 80px;
+    color: #fff;
+    font-size: 26px;
+    font-weight: bold;
+    margin-left: -50vw;
+}
+#pesan-loading{
+    text-align: center;
+    position: fixed;
+    height: 64px;
+    top: 50vh;
+    left: 55%;
+    line-height: 1.5;
+    width: 90%;
+    z-index: 99999;
+    margin-top: -90px;
+    color: #fff;
+    font-size: 26px;
+    font-weight: bold;
+    margin-left: -50vw;
+}
+.border-table-sce{
+    border-collapse: collapse !important;
+    margin-bottom: 30px !important;
+}
+.border-table-sce td, 
+.border-table-sce th{
+    border: 1px solid #000 !important;
+    padding: 5px 10px !important;
+}
+.aksi-extension {
+    margin-left: 20px;
+}
+
+.table-bordered>tbody>tr>td, 
+.table-bordered>tbody>tr>th, 
+.table-bordered>tfoot>tr>td, 
+.table-bordered>tfoot>tr>th, 
+.table-bordered>thead>tr>td, 
+.table-bordered>thead>tr>th,
+.table.table-bordered tfoot tr:last-child th, 
+.table.table-bordered tfoot tr:last-child td, 
+.table.table-bordered tbody tr:last-child th, 
+.table.table-bordered tbody tr:last-child td {
+    border: 1px solid #e4e7ea !important;
+    padding: 15px 8px !important;
+}
+
+.table.table-striped>tbody>tr>td,
+.table.table-striped>tbody>tr>th, 
+.table.table-striped>tfoot>tr>td, 
+.table.table-striped>tfoot>tr>th, 
+.table.table-striped>thead>tr>td, 
+.table.table-striped>thead>tr>th {
+    padding: 15px 8px !important;
+}
+.form-group {
+    padding: 10px;
+}
+.text-right {
+    text-align: right;
+}
+.warning-pemutakhiran {
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' width='12' height='12' fill='none' stroke='%23F1416C'%3e%3ccircle cx='6' cy='6' r='4.5'/%3e%3cpath stroke-linejoin='round' d='M5.8 3.6h.4L6 6.5z'/%3e%3ccircle cx='6' cy='8.2' r='.6' fill='%23F1416C' stroke='none'/%3e%3c/svg%3e");
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+    background-color: #ffc700 !important;
+}
+
+/* ============================================================
+   SIPD-RI MODERN UI ENHANCEMENT
+   ============================================================ */
+
+/* 1. Modern Floating Toolbar */
+#sipd-tools-panel {
+    position: fixed !important;
+    top: 10px;
+    right: 260px;
+    z-index: 9999999 !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 10px !important;
+    background: rgba(255, 255, 255, 0.95) !important;
+    backdrop-filter: blur(16px) !important;
+    -webkit-backdrop-filter: blur(16px) !important;
+    padding: 6px 14px !important;
+    border-radius: 50px !important;
+    box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.12), 0 4px 6px -2px rgba(15, 23, 42, 0.04) !important;
+    border: 1px solid #cbd5e1 !important;
+    font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
+    transition: box-shadow 0.2s ease, border-color 0.2s ease !important;
+    user-select: none !important;
+    touch-action: none;
+}
+
+#sipd-tools-panel:hover {
+    box-shadow: 0 15px 30px -5px rgba(15, 23, 42, 0.16), 0 6px 10px -2px rgba(15, 23, 42, 0.06) !important;
+    border-color: #94a3b8 !important;
+}
+
+#sipd-tools-panel.is-dragging {
+    box-shadow: 0 20px 35px -5px rgba(15, 23, 42, 0.25), 0 10px 10px -5px rgba(15, 23, 42, 0.1) !important;
+    border-color: #3b82f6 !important;
+    opacity: 0.95 !important;
+    transition: none !important;
+}
+
+.sipd-tools-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-weight: 700;
+    font-size: 13px;
+    color: #1d4ed8;
+    user-select: none;
+    cursor: grab;
+}
+
+.sipd-tools-brand:active,
+#sipd-tools-panel.is-dragging .sipd-tools-brand {
+    cursor: grabbing;
+}
+
+.sipd-drag-handle {
+    font-size: 14px;
+    color: #94a3b8;
+    cursor: grab;
+    line-height: 1;
+    display: inline-flex;
+    align-items: center;
+    padding-right: 2px;
+}
+
+.sipd-drag-handle:active {
+    cursor: grabbing;
+}
+
+body.sipd-is-dragging,
+body.sipd-is-dragging * {
+    cursor: grabbing !important;
+    user-select: none !important;
+}
+
+.sipd-tools-divider {
+    width: 1px;
+    height: 22px;
+    background: #e2e8f0;
+}
+
+/* Backend Status Pill */
+.sipd-backend-pill {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 6px !important;
+    padding: 3px 9px !important;
+    border-radius: 20px !important;
+    font-size: 11px !important;
+    font-weight: 600 !important;
+    cursor: pointer !important;
+    user-select: none !important;
+    transition: all 0.2s ease !important;
+    letter-spacing: 0.2px !important;
+}
+
+.sipd-backend-pill:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+.sipd-backend-pill.checking {
+    background: #fef9c3 !important;
+    color: #854d0e !important;
+    border: 1px solid #fde047 !important;
+}
+
+.sipd-backend-pill.checking .sipd-backend-dot {
+    background: #eab308 !important;
+    animation: sipd-pulse 1s infinite;
+}
+
+.sipd-backend-pill.ready {
+    background: #dcfce7 !important;
+    color: #166534 !important;
+    border: 1px solid #86efac !important;
+}
+
+.sipd-backend-pill.ready .sipd-backend-dot {
+    background: #22c55e !important;
+    box-shadow: 0 0 6px #22c55e !important;
+}
+
+.sipd-backend-pill.offline {
+    background: #fee2e2 !important;
+    color: #991b1b !important;
+    border: 1px solid #fca5a5 !important;
+}
+
+.sipd-backend-pill.offline .sipd-backend-dot {
+    background: #ef4444 !important;
+    box-shadow: 0 0 5px rgba(239, 68, 68, 0.5) !important;
+}
+
+.sipd-backend-dot {
+    width: 7px !important;
+    height: 7px !important;
+    border-radius: 50% !important;
+    display: inline-block !important;
+    flex-shrink: 0 !important;
+}
+
+@keyframes sipd-pulse {
+    0%, 100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+    50% {
+        opacity: 0.4;
+        transform: scale(0.85);
+    }
+}
+
+/* Modern Switch / Toggle */
+.sipd-toggle-switch {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin: 0;
+    cursor: pointer;
+    user-select: none;
+}
+
+.sipd-toggle-switch input[type="checkbox"] {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+    width: 0;
+    height: 0;
+}
+
+.sipd-toggle-track {
+    position: relative;
+    width: 32px;
+    height: 18px;
+    background: #cbd5e1;
+    border-radius: 20px;
+    transition: background-color 0.2s;
+    display: inline-block;
+}
+
+.sipd-toggle-thumb {
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    width: 14px;
+    height: 14px;
+    background: #ffffff;
+    border-radius: 50%;
+    transition: transform 0.2s;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.25);
+}
+
+.sipd-toggle-switch input:checked + .sipd-toggle-track {
+    background: #2563eb;
+}
+
+.sipd-toggle-switch input:checked + .sipd-toggle-track .sipd-toggle-thumb {
+    transform: translateX(14px);
+}
+
+.sipd-toggle-text {
+    font-size: 12px;
+    font-weight: 600;
+    color: #334155;
+}
+
+/* Modern Sync Button */
+.sipd-btn-sync {
+    background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%) !important;
+    color: #ffffff !important;
+    border: none !important;
+    font-size: 12px !important;
+    font-weight: 700 !important;
+    padding: 6px 14px !important;
+    border-radius: 20px !important;
+    cursor: pointer !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 6px !important;
+    box-shadow: 0 2px 6px rgba(245, 158, 11, 0.35) !important;
+    transition: all 0.2s ease !important;
+    text-decoration: none !important;
+}
+
+.sipd-btn-sync:hover {
+    transform: translateY(-1px) !important;
+    box-shadow: 0 4px 10px rgba(245, 158, 11, 0.45) !important;
+    filter: brightness(1.05) !important;
+}
+
+/* Modern Icon Button */
+.sipd-btn-icon {
+    background: #f1f5f9;
+    border: 1px solid #cbd5e1;
+    color: #334155;
+    border-radius: 50%;
+    width: 28px;
+    height: 28px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: 13px;
+    transition: all 0.15s ease;
+}
+
+.sipd-btn-icon:hover {
+    background: #e2e8f0;
+    color: #0f172a;
+}
+
+/* 2. Dropdown Component (Immune to Bootstrap mismatches) */
+.sipd-dropdown {
+    position: relative;
+    display: inline-block;
+}
+
+.sipd-dropdown-menu {
+    display: none;
+    position: absolute;
+    bottom: auto;
+    top: calc(100% + 8px);
+    right: 0;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.15), 0 8px 10px -6px rgba(15, 23, 42, 0.08);
+    min-width: 210px;
+    padding: 6px;
+    z-index: 10000005;
+    animation: sipdFadeIn 0.15s ease;
+}
+
+.sipd-modal-footer .sipd-dropdown-menu {
+    top: auto;
+    bottom: calc(100% + 8px);
+}
+
+.sipd-dropdown.show .sipd-dropdown-menu {
+    display: block !important;
+}
+
+.sipd-dropdown-header {
+    font-size: 10.5px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: #94a3b8;
+    padding: 6px 10px 4px 10px;
+}
+
+.sipd-dropdown-item {
+    width: 100%;
+    text-align: left;
+    padding: 8px 12px;
+    font-size: 12.5px;
+    font-weight: 500;
+    color: #334155;
+    border: none;
+    background: transparent;
+    border-radius: 8px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: background 0.15s ease, color 0.15s ease;
+}
+
+.sipd-dropdown-item:hover {
+    background: #f1f5f9;
+    color: #0f172a;
+}
+
+.sipd-dropdown-item.text-danger:hover {
+    background: #ffe4e6;
+    color: #be123c !important;
+}
+
+.sipd-dropdown-item.text-success:hover {
+    background: #dcfce7;
+    color: #15803d !important;
+}
+
+.sipd-dropdown-divider {
+    height: 1px;
+    background: #f1f5f9;
+    margin: 4px 0;
+}
+
+@keyframes sipdFadeIn {
+    from { opacity: 0; transform: translateY(-4px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* 3. Modern Modal Styling */
+.modal-extension {
+    background: rgba(15, 23, 42, 0.55) !important;
+    backdrop-filter: blur(4px) !important;
+}
+
+.sipd-modern-modal {
+    border: 1px solid #e2e8f0 !important;
+    border-radius: 18px !important;
+    box-shadow: 0 25px 50px -12px rgba(15, 23, 42, 0.25) !important;
+    overflow: hidden !important;
+    font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
+}
+
+.sipd-modal-header {
+    background: #ffffff !important;
+    border-bottom: 1px solid #f1f5f9 !important;
+    padding: 18px 24px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+}
+
+.sipd-modal-title-wrap {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.sipd-modal-icon {
+    font-size: 24px;
+    width: 42px;
+    height: 42px;
+    background: #eff6ff;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.sipd-modal-title {
+    font-size: 18px !important;
+    font-weight: 700 !important;
+    color: #0f172a !important;
+    margin: 0 !important;
+}
+
+.sipd-modal-subtitle {
+    font-size: 12.5px !important;
+    color: #64748b !important;
+    margin: 2px 0 0 0 !important;
+}
+
+.sipd-btn-close {
+    width: 34px !important;
+    height: 34px !important;
+    border-radius: 50% !important;
+    background: #f1f5f9 !important;
+    border: none !important;
+    font-size: 16px !important;
+    cursor: pointer !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    color: #64748b !important;
+    transition: all 0.15s ease !important;
+}
+
+.sipd-btn-close:hover {
+    background: #e2e8f0 !important;
+    color: #0f172a !important;
+}
+
+.sipd-modal-body {
+    padding: 20px 24px !important;
+    background: #ffffff !important;
+    max-height: 72vh !important;
+    overflow-y: auto !important;
+}
+
+/* 4. Modern Table & DataTables */
+.sipd-modern-modal .dataTables_wrapper .dataTables_length {
+    margin-bottom: 14px;
+    font-size: 13px;
+    color: #64748b;
+}
+
+.sipd-modern-modal .dataTables_wrapper .dataTables_length select {
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    padding: 5px 10px;
+    font-size: 13px;
+    outline: none;
+    color: #1e293b;
+}
+
+.sipd-modern-modal .dataTables_wrapper .dataTables_filter {
+    margin-bottom: 14px;
+    font-size: 13px;
+    color: #64748b;
+}
+
+.sipd-modern-modal .dataTables_wrapper .dataTables_filter input {
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    padding: 6px 12px;
+    font-size: 13px;
+    width: 240px;
+    outline: none;
+    transition: all 0.2s ease;
+}
+
+.sipd-modern-modal .dataTables_wrapper .dataTables_filter input:focus {
+    border-color: #3b82f6;
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
+}
+
+.sipd-table-modern {
+    width: 100% !important;
+    border-collapse: separate !important;
+    border-spacing: 0 !important;
+    border: 1px solid #e2e8f0 !important;
+    border-radius: 12px !important;
+    overflow: hidden !important;
+}
+
+.sipd-table-modern thead th {
+    background: #f8fafc !important;
+    color: #475569 !important;
+    font-size: 11.5px !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.05em !important;
+    font-weight: 700 !important;
+    padding: 12px 16px !important;
+    border-bottom: 2px solid #e2e8f0 !important;
+    border-top: none !important;
+}
+
+.sipd-table-modern tbody td {
+    padding: 12px 16px !important;
+    vertical-align: middle !important;
+    border-bottom: 1px solid #f1f5f9 !important;
+    border-top: none !important;
+}
+
+.sipd-row-parent {
+    background-color: #ffffff !important;
+}
+
+.sipd-row-child {
+    background-color: #f8fafc !important;
+}
+
+.sipd-row-parent:hover,
+.sipd-row-child:hover {
+    background-color: #f1f5f9 !important;
+}
+
+/* Custom Checkbox */
+.sipd-custom-checkbox {
+    width: 18px !important;
+    height: 18px !important;
+    accent-color: #2563eb !important;
+    cursor: pointer !important;
+    border-radius: 4px !important;
+    margin: 0 !important;
+    vertical-align: middle !important;
+}
+
+/* SKPD Header & Badges */
+.sipd-skpd-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 4px;
+    flex-wrap: wrap;
+}
+
+.sipd-kode-skpd {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 11.5px;
+    font-weight: 700;
+    color: #334155;
+    background: #e2e8f0;
+    padding: 2px 7px;
+    border-radius: 6px;
+}
+
+.sipd-kode-skpd-child {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 11px;
+    font-weight: 600;
+    color: #64748b;
+    background: #f1f5f9;
+    padding: 2px 6px;
+    border-radius: 6px;
+}
+
+.sipd-nama-skpd {
+    font-size: 13.5px;
+    font-weight: 700;
+    color: #0f172a;
+    line-height: 1.4;
+}
+
+.sipd-nama-skpd-child {
+    font-size: 13px;
+    font-weight: 600;
+    color: #334155;
+    line-height: 1.35;
+}
+
+.sipd-chip-parent {
+    font-size: 10px;
+    font-weight: 700;
+    color: #1d4ed8;
+    background: #eff6ff;
+    border: 1px solid #bfdbfe;
+    padding: 2px 8px;
+    border-radius: 20px;
+    letter-spacing: 0.03em;
+}
+
+.sipd-chip-child {
+    font-size: 10px;
+    font-weight: 600;
+    padding: 2px 8px;
+    border-radius: 12px;
+}
+
+.sipd-chip-induk {
+    background: #e0f2fe;
+    color: #0369a1;
+    border: 1px solid #bae6fd;
+}
+
+.sipd-chip-rsud {
+    background: #fef3c7;
+    color: #92400e;
+    border: 1px solid #fde68a;
+}
+
+.sipd-chip-puskesmas {
+    background: #dcfce7;
+    color: #15803d;
+    border: 1px solid #bbf7d0;
+}
+
+.sipd-chip-sub {
+    background: #f1f5f9;
+    color: #475569;
+    border: 1px solid #e2e8f0;
+}
+
+.sipd-child-tree {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding-left: 14px;
+    position: relative;
+}
+
+.sipd-child-tree::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 2px;
+    bottom: 2px;
+    width: 3px;
+    background: #93c5fd;
+    border-radius: 2px;
+}
+
+/* Metric Display in Table */
+.sipd-metric-card {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.sipd-metric-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 12px;
+}
+
+.sipd-metric-label {
+    color: #64748b;
+    font-weight: 500;
+}
+
+.sipd-metric-val {
+    font-weight: 600;
+    color: #1e293b;
+}
+
+.sipd-pagu-val {
+    font-weight: 700;
+    color: #0369a1;
+    font-size: 12.5px;
+}
+
+.sipd-metric-status {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 4px;
+    flex-wrap: wrap;
+}
+
+.sipd-badge-status {
+    font-size: 10.5px;
+    font-weight: 600;
+    padding: 2px 8px;
+    border-radius: 12px;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.sipd-status-unlocked {
+    background: #dcfce7;
+    color: #166534;
+    border: 1px solid #bbf7d0;
+}
+
+.sipd-status-locked {
+    background: #fee2e2;
+    color: #991b1b;
+    border: 1px solid #fecaca;
+}
+
+/* 5. Modern Modal Footer */
+.sipd-modal-footer {
+    background: #f8fafc !important;
+    border-top: 1px solid #e2e8f0 !important;
+    padding: 14px 24px !important;
+    display: flex !important;
+    justify-content: space-between !important;
+    align-items: center !important;
+    gap: 12px !important;
+    flex-wrap: wrap !important;
+}
+
+.sipd-footer-left {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.sipd-footer-right {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.sipd-btn-ghost {
+    background: #ffffff !important;
+    border: 1px solid #cbd5e1 !important;
+    color: #475569 !important;
+    font-weight: 600 !important;
+    font-size: 13px !important;
+    padding: 7px 16px !important;
+    border-radius: 8px !important;
+    cursor: pointer !important;
+    transition: all 0.15s ease !important;
+}
+
+.sipd-btn-ghost:hover {
+    background: #f1f5f9 !important;
+    color: #0f172a !important;
+}
+
+.sipd-btn-secondary {
+    background: #ffffff !important;
+    border: 1px solid #cbd5e1 !important;
+    color: #1e293b !important;
+    font-weight: 600 !important;
+    font-size: 13px !important;
+    padding: 7px 14px !important;
+    border-radius: 8px !important;
+    cursor: pointer !important;
+    transition: all 0.15s ease !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 6px !important;
+}
+
+.sipd-btn-secondary:hover {
+    background: #f8fafc !important;
+    border-color: #94a3b8 !important;
+}
+
+.sipd-btn-primary {
+    background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%) !important;
+    color: #ffffff !important;
+    border: none !important;
+    font-weight: 600 !important;
+    font-size: 13px !important;
+    padding: 8px 18px !important;
+    border-radius: 8px !important;
+    cursor: pointer !important;
+    box-shadow: 0 4px 10px rgba(37, 99, 235, 0.25) !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 6px !important;
+    transition: all 0.15s ease !important;
+}
+
+.sipd-btn-primary:hover {
+    transform: translateY(-1px) !important;
+    box-shadow: 0 6px 15px rgba(37, 99, 235, 0.35) !important;
+    filter: brightness(1.05) !important;
+}
