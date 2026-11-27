@@ -1,34 +1,55 @@
-# sipd-kemendagri-chrome-extension
-Optimasi aplikasi https://sipd.kemendagri.go.id
-Semoga bermanfaat
+# SIPD Penganggaran Extension
 
-### DONASI
-- Donasi untuk pengembang aplikasi, klik di link ini https://smkasiyahhomeschooling.blogspot.com/p/donasi-pengembangan-smk-asiyah.html atau https://donasi.qodr.or.id/
+Chrome Extension (Manifest V3) untuk mengoptimalkan penggunaan aplikasi **SIPD Kemendagri** (`https://sipd.kemendagri.go.id`) serta sinkronisasi dan ekspor data penganggaran ke server lokal (WP-SIPD).
 
-### GRUP telegram 
-- https://t.me/sipd_chrome_extension
+## Fitur Utama
 
-### Fitur:
-- Menampilkan checkbox tampil password di halaman login
-- Melakukan interval request ke server untuk menjaga session login
-- Export data SSH ke database lokal
-- Export data akun belanja ke database lokal
-- Export RKA satu perangkat daerah ke database lokal
-- Export SKPD ke database lokal
-- Export RKA seluruh perangkat daerah
-- Export program kegiatan ke database lokal
-- Export data SPM ke database lokal
-- Export data mapping subgiat SPM ke database lokal
-- Export data kamus usulan ASMAS
-- Export data kamus usulan POKIR
-- Export data usulan ASMAS
-- Export data usulan POKIR
-- Export data user kelurahan/desa ke database lokal
-- Export data user anggota dewan ke database lokal
-- Export data user SKPD ke database lokal
-- Export data user Mitra/Penyelia ke database lokal
-- Update status non active di database lokal jika ada sub kegiatan yang dihapus di SIPD
-- Hapus Arsip Standar Harga
+- **Autentikasi & Session**
+  - Opsi tampilkan password pada halaman login
+  - Keep-alive session otomatis agar sesi login tidak mudah terputus
+- **Data Master**
+  - Sinkronisasi & ekspor data SKPD, User (SKPD, Kelurahan/Desa, Anggota Dewan, Mitra/Penyelia), Akun Belanja, Sub Kegiatan, Sumber Dana, Label Prioritas, dan SPM
+- **Perencanaan (RPJPD, RPJMD, RPD, Renstra)**
+  - Dukungan pengelolaan dan sinkronisasi dokumen perencanaan daerah
+- **Usulan & Standar Harga**
+  - Ekspor data Standar Harga (SSH), Kamus Usulan, serta data usulan ASMAS dan POKIR
+- **Penganggaran (Renja & APBD)**
+  - Ekspor RKA per perangkat daerah maupun seluruh perangkat daerah
+  - Dukungan data Pendapatan, Pembiayaan, dan Monev Sumber Dana
 
-### Video tutorial
-- ...
+## Instalasi
+
+1. **Clone repository**
+   ```bash
+   git clone https://github.com/sakaadinugraha-eng/SIPD-Penganggaran-extension.git
+   cd SIPD-Penganggaran-extension
+   ```
+
+2. **Buat file konfigurasi**
+   Salin `config.js.example` menjadi `config.js`, lalu sesuaikan nilainya:
+   ```js
+   const config = {
+     sipd_url: "https://sipd.kemendagri.go.id/penganggaran/",
+     url_server_lokal: "https://domain-anda.com/wp-admin/admin-ajax.php",
+     api_key: "API_KEY_ANDA",
+     id_daerah: 0,
+     no_detail_rincian: false
+   };
+   ```
+
+3. **Muat Extension di Google Chrome**
+   - Buka `chrome://extensions/`
+   - Aktifkan **Developer mode** (pojok kanan atas)
+   - Klik **Load unpacked** dan pilih folder repository ini
+
+## Struktur Konfigurasi (`config.js`)
+
+| Parameter | Keterangan |
+| :--- | :--- |
+| `sipd_url` | URL dasar aplikasi penganggaran SIPD Kemendagri |
+| `url_server_lokal` | Endpoint `admin-ajax.php` pada server lokal WP-SIPD |
+| `api_key` | Kunci API / lisensi untuk autentikasi ke server lokal |
+| `id_daerah` | ID daerah pada sistem |
+| `no_detail_rincian` | Opsi untuk melewati detail rincian saat sinkronisasi (`true` / `false`) |
+
+> **Catatan:** File `config.js` diabaikan oleh Git (`.gitignore`) agar kredensial dan API key Anda tidak ikut terunggah ke repository.
