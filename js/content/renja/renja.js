@@ -1662,35 +1662,39 @@ function singkron_rka_ke_lokal(opsi, callback) {
 				data_rka.rka = {};
 				data_rka.rka_all = [];
 
-				if(!opsi.tidak_kirim_ke_lokal){
-					var reqData = {
-						message: {
-							type: "get-url",
-							content: {
-								url: config.url_server_lokal,
-								type: 'post',
-								data: data_rka,
-								return: true
+				new Promise(function(resolve_empty){
+					if(!opsi.tidak_kirim_ke_lokal){
+						var reqData = {
+							message: {
+								type: "get-url",
+								content: {
+									url: config.url_server_lokal,
+									type: 'post',
+									data: data_rka,
+									return: true
+								}
 							}
-						}
-					};
+						};
 
-					continue_singkron_rka[kode_sbl] = {
-						no_resolve: true,
-						resolve: function(){},
-						next: null,
-						alert: false
-					};
+						continue_singkron_rka[kode_sbl] = {
+							no_resolve: false,
+							resolve: resolve_empty,
+							next: null,
+							alert: false
+						};
 
-					chrome.runtime.sendMessage(reqData, function(response){
-						console.log('Singkron RKA tanpa rincian response:', response);
-					});
-				}
-
-				pesan_loading('Selesai kirim data ke DB lokal (tanpa rincian): ' + kode_sbl);
-				if(callback){
-					callback(data_rka);
-				}
+						chrome.runtime.sendMessage(reqData, function(response){
+							console.log('Singkron RKA tanpa rincian response:', response);
+						});
+					}else{
+						resolve_empty();
+					}
+				}).then(function(){
+					pesan_loading('Selesai kirim data ke DB lokal (tanpa rincian): ' + kode_sbl);
+					if(callback){
+						callback(data_rka);
+					}
+				});
 			}else{
 				var no_page = 0;
 				var total_page = _data_all.length;
@@ -1725,11 +1729,6 @@ function singkron_rka_ke_lokal(opsi, callback) {
 									next: null,
 									alert: false
 								};
-
-								if(no_page === total_page){
-									continue_singkron_rka[kode_sbl].no_resolve = true;
-									resolve_batch();
-								}
 
 								chrome.runtime.sendMessage(reqData, function(response){
 									console.log('Singkron RKA batch ' + no_page + '/' + total_page + ' response:', response);
