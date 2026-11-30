@@ -120,7 +120,7 @@ function list_skpd_sub_bl(page=1){
 						pagu: +item.pagu || +item.pagu_indikatif || 0,
 						batasan_pagu: +item.batasan_pagu || 0,
 						pagu_indikatif: +item.pagu_indikatif || 0,
-						total_rincian: +item.total_rincian || 0,
+						total_rincian: item.total_rincian != null ? +item.total_rincian : (+item.pagu || +item.pagu_indikatif || 0),
 						jumlah_sub_kegiatan: item.jumlah_sub_kegiatan || 0,
 						kunci_skpd: item.kunci_skpd || 0,
 						kunci_tambah_giat: item.kunci_tambah_giat || 0,
@@ -168,12 +168,13 @@ function open_modal_skpd(){
 			var childUnits = (b.unit || b.units || b.sub_unit || b.sub_skpd || b.children || []).slice();
 			var hasChildren = childUnits && Array.isArray(childUnits) && childUnits.length > 0;
 			
-			// Hitung total child pagu dan giat
+			// Hitung total child pagu validasi dan giat
+			var parentPagu = b.total_rincian != null ? +b.total_rincian : (+b.pagu || 0);
 			var totalChildPagu = 0;
 			var totalChildGiat = 0;
 			if(hasChildren){
 				childUnits.forEach(function(u){
-					totalChildPagu += (+u.pagu || +u.pagu_indikatif || +u.total_rincian || 0);
+					totalChildPagu += (u.total_rincian != null ? +u.total_rincian : (+u.pagu || +u.pagu_indikatif || 0));
 					totalChildGiat += (+u.jumlah_sub_kegiatan || 0);
 				});
 			}
@@ -186,7 +187,7 @@ function open_modal_skpd(){
 			// Jika b punya anak tapi kantor induk belum ada di daftar anak, sisipkan kantor induk di urutan pertama
 			if(hasChildren && !hasIndukInChild){
 				var indukGiat = Math.max(0, (+b.jumlah_sub_kegiatan || 0) - totalChildGiat);
-				var indukPagu = Math.max(0, (+b.pagu || 0) - totalChildPagu);
+				var indukPagu = Math.max(0, parentPagu - totalChildPagu);
 				childUnits.unshift({
 					id_skpd: b.id_skpd,
 					id_unit: b.id_unit || b.id_skpd,
@@ -196,6 +197,7 @@ function open_modal_skpd(){
 					nama_skpd: b.nama_skpd + ' (Kantor Induk)',
 					nama_sub_skpd: b.nama_skpd + ' (Kantor Induk)',
 					pagu: indukPagu,
+					total_rincian: indukPagu,
 					jumlah_sub_kegiatan: indukGiat,
 					kunci_skpd: b.kunci_skpd || 0,
 					kunci_tambah_giat: b.kunci_tambah_giat || 0,
@@ -237,8 +239,8 @@ function open_modal_skpd(){
 								+ '<span class="sipd-metric-val">' + (b.jumlah_sub_kegiatan || 0) + ' giat</span>'
 							+ '</div>'
 							+ '<div class="sipd-metric-item">'
-								+ '<span class="sipd-metric-label">' + (hasChildren ? 'Total Pagu (Gabungan)' : 'Pagu') + '</span>'
-								+ '<span class="sipd-metric-val sipd-pagu-val">Rp ' + (+b.pagu || 0).toLocaleString('id-ID') + '</span>'
+								+ '<span class="sipd-metric-label">' + (hasChildren ? 'Total Pagu Validasi (Gabungan)' : 'Pagu Validasi') + '</span>'
+								+ '<span class="sipd-metric-val sipd-pagu-val">Rp ' + parentPagu.toLocaleString('id-ID') + '</span>'
 							+ '</div>'
 							+ '<div class="sipd-metric-status">'
 								+ statusKunciSkpd
@@ -279,7 +281,7 @@ function open_modal_skpd(){
 						pagu: +u.pagu || +u.pagu_indikatif || +u.total_rincian || 0,
 						batasan_pagu: +u.batasan_pagu || +u.pagu_indikatif || 0,
 						pagu_indikatif: +u.pagu_indikatif || 0,
-						total_rincian: +u.total_rincian || 0,
+						total_rincian: u.total_rincian != null ? +u.total_rincian : (+u.pagu || +u.pagu_indikatif || 0),
 						jumlah_sub_kegiatan: u.jumlah_sub_kegiatan || 0,
 						kunci_skpd: u.kunci_skpd || b.kunci_skpd || 0,
 						kunci_tambah_giat: u.kunci_tambah_giat || b.kunci_tambah_giat || 0,
@@ -308,8 +310,8 @@ function open_modal_skpd(){
 										+ '<span class="sipd-metric-val">' + (u_obj.jumlah_sub_kegiatan || 0) + ' giat</span>'
 									+ '</div>'
 									+ '<div class="sipd-metric-item">'
-										+ '<span class="sipd-metric-label">Pagu</span>'
-										+ '<span class="sipd-metric-val sipd-pagu-val">Rp ' + (+u_obj.pagu || 0).toLocaleString('id-ID') + '</span>'
+										+ '<span class="sipd-metric-label">Pagu Validasi</span>'
+										+ '<span class="sipd-metric-val sipd-pagu-val">Rp ' + (+u_obj.total_rincian || 0).toLocaleString('id-ID') + '</span>'
 									+ '</div>'
 								+ '</div>'
 							+ '</td>'								
@@ -708,7 +710,7 @@ function singkron_skpd_modal(){
 						pagu: +u.pagu || +u.pagu_indikatif || +u.total_rincian || 0,
 						batasan_pagu: +u.batasan_pagu || +u.pagu_indikatif || 0,
 						pagu_indikatif: +u.pagu_indikatif || 0,
-						total_rincian: +u.total_rincian || 0,
+						total_rincian: u.total_rincian != null ? +u.total_rincian : (+u.pagu || +u.pagu_indikatif || 0),
 						jumlah_sub_kegiatan: u.jumlah_sub_kegiatan || 0,
 						kunci_skpd: u.kunci_skpd || item.kunci_skpd || 0,
 						kunci_tambah_giat: u.kunci_tambah_giat || item.kunci_tambah_giat || 0,
@@ -951,9 +953,9 @@ function singkron_rka_ke_lokal_all(opsi_unit, callback) {
 		}
 		id_unit = opsi_unit.id_unit || opsi_unit.id_sub_skpd || opsi_unit.id_skpd;
 		if(opsi_unit && opsi_unit.id_skpd){
-			// script singkron pagu SKPD langsung dari data resmi SIPD
-			var nilairincian = +opsi_unit.total_rincian || +opsi_unit.pagu || 0;
-			var nilaipagu = +opsi_unit.pagu || 0;
+			// script singkron pagu SKPD langsung dari data resmi SIPD (utamakan total_rincian / Pagu Validasi)
+			var nilairincian = opsi_unit.total_rincian != null ? +opsi_unit.total_rincian : (+opsi_unit.pagu || 0);
+			var nilaipagu = nilairincian;
 			var nilaibatasan = +opsi_unit.batasan_pagu || nilaipagu;
 			var totalgiat = +opsi_unit.jumlah_sub_kegiatan || 0;
 
